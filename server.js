@@ -5,7 +5,6 @@ const multer = require('multer');
 const sodium = require('libsodium-wrappers');
 const cors = require('cors');
 const crypto = require('crypto');
-const amplitude = require('./amplitude');
 
 const app = express();
 app.use(cors());
@@ -40,7 +39,6 @@ if (!fs.existsSync(ENCRYPTED_DIR)) fs.mkdirSync(ENCRYPTED_DIR);
     const userMessages = messages.filter(m => m.to === userId);
     messages = messages.filter(m => m.to !== userId);
     res.json(userMessages);
-    amplitude?.track('Inbox Retrieved', undefined, { user_id: userId });
   });
 
   app.post('/upload', upload.single('file'), (req, res) => {
